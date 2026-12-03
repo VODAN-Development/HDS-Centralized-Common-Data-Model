@@ -1,0 +1,18 @@
+PREFIX hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+# 6. Map the journeys on which incidents are reported (last place of departure and incident location)
+SELECT ?incident ?reportedAt ?startLocality ?startLat ?startLong ?endLocality ?endLat ?endLong WHERE {
+  ?incident hds:hasJourney ?journey .
+  OPTIONAL { ?incident hds:reportedAt ?reportedAt }
+  OPTIONAL { ?incident hds:hasLocation ?s . ?s hds:locationType hds:lastPlaceOfDeparture ; hds:associatedEventOrStage ?journey .
+             OPTIONAL { ?s schema:addressLocality ?startLocality }
+             OPTIONAL { ?s schema:latitude ?startLat }
+             OPTIONAL { ?s schema:longitude ?startLong } }
+  OPTIONAL { ?incident hds:hasLocation ?e . ?e hds:locationType hds:incidentLocation ; hds:associatedEventOrStage ?journey .
+             OPTIONAL { ?e schema:addressLocality ?endLocality }
+             OPTIONAL { ?e schema:latitude ?endLat }
+             OPTIONAL { ?e schema:longitude ?endLong } }
+} ORDER BY ?incident

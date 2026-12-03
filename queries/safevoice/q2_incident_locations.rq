@@ -1,0 +1,19 @@
+PREFIX hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+# 2. Examine the locations of incidents by their role (departure, incident, detention, reporting, ...)
+SELECT ?incident ?type ?country ?region ?locality ?lat ?long ?precision ?status ?shelter WHERE {
+  ?incident hds:hasLocation ?place .
+  ?place hds:locationType/skos:notation ?type .
+  OPTIONAL { ?place schema:addressCountry ?country }
+  OPTIONAL { ?place schema:addressRegion ?region }
+  OPTIONAL { ?place schema:addressLocality ?locality }
+  OPTIONAL { ?place schema:latitude ?lat }
+  OPTIONAL { ?place schema:longitude ?long }
+  OPTIONAL { ?place hds:locationPrecision ?precision }
+  OPTIONAL { ?place hds:locationStatus ?status }
+  OPTIONAL { ?place hds:shelterType ?shelter }
+} ORDER BY ?incident ?type
