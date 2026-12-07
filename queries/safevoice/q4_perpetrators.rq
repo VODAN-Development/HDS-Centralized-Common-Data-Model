@@ -1,0 +1,14 @@
+PREFIX hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+# 4. Examine the nationalities of traffickers (an alias is shown only when it is not classified privacy sensitive)
+SELECT ?incident ?category ?nationality ?name WHERE {
+  ?incident hds:involves ?group .
+  ?group a hds:PerpetratorGroup .
+  ?perpetrator dcterms:isPartOf ?group ; hds:perpetratorCategory ?category .
+  OPTIONAL { ?perpetrator hds:nationality ?nationality }
+  OPTIONAL { ?perpetrator dcterms:description ?name .
+             FILTER NOT EXISTS { ?perpetrator hds:sensitivity hds:ClassifiedPrivacySensitiveDataInstance } }
+} ORDER BY ?incident ?category

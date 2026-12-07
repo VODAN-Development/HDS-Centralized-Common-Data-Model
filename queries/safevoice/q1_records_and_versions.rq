@@ -1,0 +1,13 @@
+PREFIX hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX schema: <http://schema.org/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+# 1. Examine the records and their versions, with who entered and who authored them
+# (the grouping under a topic is added by the SafeVoice extension, see the SafeVoice README)
+SELECT ?recordNumber ?version ?created ?enteredBy ?authoredBy WHERE {
+  ?record a hds:Record ; hds:recordNumber ?recordNumber ; hds:recordVersion ?version ;
+          dcterms:created ?created .
+  OPTIONAL { ?record hds:enteredBy ?enteredBy }
+  OPTIONAL { ?record hds:authoredBy ?authoredBy }
+} ORDER BY ?recordNumber ?version

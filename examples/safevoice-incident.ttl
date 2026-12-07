@@ -1,0 +1,179 @@
+# Synthetic example of the SafeVoice data model: two records, two incidents. Not real data.
+# Topics (collections of records) are defined by the SafeVoice extension, not by the CDM.
+# Validate with: python validate.py examples/safevoice-incident.ttl
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/safevoice/> .
+@prefix hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema1: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:agent_alice a prov:Agent .
+ex:agent_bob a prov:Agent .
+ex:perpetrator_R-0000000001_1 a hds:Perpetrator ;
+    dcterms:isPartOf ex:perpetrators_R-0000000001 ;
+    hds:actorType "perpetrator" ;
+    hds:nationality "Libya" ;
+    hds:perpetratorCategory "Police" .
+ex:perpetrator_R-0000000001_2 a hds:Perpetrator ;
+    dcterms:isPartOf ex:perpetrators_R-0000000001 ;
+    hds:actorType "perpetrator" ;
+    hds:perpetratorCategory "Transporters" .
+ex:perpetrator_R-0000000002_1 a hds:Perpetrator ;
+    dcterms:isPartOf ex:perpetrators_R-0000000002 ;
+    hds:actorType "perpetrator" ;
+    hds:nationality "Libya" ;
+    hds:perpetratorCategory "Human trafficking agent(s)" .
+ex:characteristic_R-0000000001_1 a hds:IncidentCharacteristic ;
+    dcterms:description "at night" ;
+    hds:characteristic "Abduction" .
+ex:characteristic_R-0000000001_2 a hds:IncidentCharacteristic ;
+    hds:characteristic "Ransom payment" .
+ex:characteristic_R-0000000002_1 a hds:IncidentCharacteristic ;
+    hds:characteristic "Extortion" .
+ex:characteristic_R-0000000002_2 a hds:IncidentCharacteristic ;
+    dcterms:description "held for weeks" ;
+    hds:characteristic "Captivity" .
+ex:source_R-0000000001_1 a hds:InformationSource ;
+    dcterms:description "voice note" ;
+    hds:sourceType "WhatsApp" .
+ex:source_R-0000000001_2 a hds:InformationSource ;
+    hds:sourceType "Other" .
+ex:source_R-0000000002_1 a hds:InformationSource ;
+    hds:sourceType "Phone conversation" .
+ex:victimdescriptor_R-0000000001_1 a hds:VictimDescriptor ;
+    hds:victimCategory "Family" .
+ex:victimdescriptor_R-0000000001_2 a hds:VictimDescriptor ;
+    dcterms:description "one baby" ;
+    hds:victimCategory "With infant(s)" .
+ex:victimdescriptor_R-0000000002_1 a hds:VictimDescriptor ;
+    hds:victimCategory "Migrant" .
+ex:victims_R-0000000001 a hds:VictimGroup ;
+    dcterms:description "mixed group" ;
+    hds:actorType "victim" ;
+    hds:ageRange "12-17",
+        "25-39" ;
+    hds:femaleCount 3 ;
+    hds:groupSize 5 ;
+    hds:maleCount 2 ;
+    hds:nationality "Eritrea",
+        "Sudan" ;
+    hds:otherGenderCount 0 .
+ex:victims_R-0000000002 a hds:VictimGroup ;
+    dcterms:description "mixed group" ;
+    hds:actorType "victim" ;
+    hds:ageRange "18-24" ;
+    hds:femaleCount 0 ;
+    hds:groupSize 4 ;
+    hds:maleCount 4 ;
+    hds:nationality "Sudan" ;
+    hds:otherGenderCount 0 .
+ex:perpetrators_R-0000000002 a hds:PerpetratorGroup ;
+    hds:actorType "perpetrator" .
+ex:perpetrators_R-0000000001 a hds:PerpetratorGroup ;
+    dcterms:description "uniformed men" ;
+    hds:actorType "perpetrator" .
+
+ex:incident_R-0000000001 a hds:Incident ;
+    dcterms:description "Free text about the incident" ;
+    hds:hasInformationSource ex:person_R-0000000001_source ;
+    hds:hasJourney ex:journey_R-0000000001 ;
+    hds:hasLocation ex:loc_R-0000000001_1, ex:loc_R-0000000001_2, ex:loc_R-0000000001_3, ex:loc_R-0000000001_4 ;
+    hds:hasWitness ex:person_R-0000000001_witness ;
+    hds:incidentCharacteristic ex:characteristic_R-0000000001_1, ex:characteristic_R-0000000001_2 ;
+    hds:incidentDomain hds:humanTrafficking, hds:migration ;
+    hds:informationSource ex:source_R-0000000001_1, ex:source_R-0000000001_2 ;
+    hds:involves ex:perpetrators_R-0000000001, ex:victims_R-0000000001 ;
+    hds:reportedAt "2026-01-05T14:30:00"^^xsd:dateTime ;
+    hds:victimCount 5 ;
+    hds:victimDescriptor ex:victimdescriptor_R-0000000001_1, ex:victimdescriptor_R-0000000001_2 .
+
+ex:incident_R-0000000002 a hds:Incident ;
+    dcterms:description "Free text about the incident" ;
+    hds:hasInformationSource ex:person_R-0000000002_source ;
+    hds:hasJourney ex:journey_R-0000000002 ;
+    hds:hasLocation ex:loc_R-0000000002_1, ex:loc_R-0000000002_2, ex:loc_R-0000000002_3, ex:loc_R-0000000002_4 ;
+    hds:incidentCharacteristic ex:characteristic_R-0000000002_1, ex:characteristic_R-0000000002_2 ;
+    hds:incidentDomain hds:humanTrafficking, hds:migration ;
+    hds:informationSource ex:source_R-0000000002_1 ;
+    hds:involves ex:perpetrators_R-0000000002, ex:victims_R-0000000002 ;
+    hds:reportedAt "2026-02-10"^^xsd:date ;
+    hds:victimCount 4 ;
+    hds:victimDescriptor ex:victimdescriptor_R-0000000002_1 .
+
+ex:journey_R-0000000001 a hds:Journey ; dcterms:description "walked for days" .
+ex:journey_R-0000000002 a hds:Journey ; dcterms:description "walked for days" .
+
+ex:record_R-0000000001 a hds:Record ;
+    dcterms:created "2026-03-01T12:00:00"^^xsd:dateTime ;
+    hds:authoredBy ex:agent_bob ;
+    hds:describesIncident ex:incident_R-0000000001 ;
+    hds:enteredBy ex:agent_alice ;
+    hds:recordNumber 1 ;
+    hds:recordVersion 1 .
+
+ex:record_R-0000000002 a hds:Record ;
+    dcterms:created "2026-03-02T09:30:00"^^xsd:dateTime ;
+    hds:authoredBy ex:agent_alice ;
+    hds:describesIncident ex:incident_R-0000000002 ;
+    hds:enteredBy ex:agent_alice ;
+    hds:recordNumber 2 ;
+    hds:recordVersion 1 .
+
+# Persons in the provenance roles: an alias or description only, marked as sensitive.
+ex:person_R-0000000001_source a hds:Person ;
+    dcterms:description "aunt of one of the victims" ;
+    hds:basisOfKnowledge "Received from another person" ;
+    hds:sensitivity hds:SensitiveDataInstance .
+ex:person_R-0000000001_witness a hds:Person ;
+    dcterms:description "fellow traveller" ;
+    hds:basisOfKnowledge "Direct observation" ;
+    hds:sensitivity hds:ClassifiedPrivacySensitiveDataInstance .
+ex:person_R-0000000002_source a hds:Person ;
+    dcterms:description "one of the victims" ;
+    hds:basisOfKnowledge "Personal experience" ;
+    hds:sensitivity hds:SensitiveDataInstance .
+
+# Location assertions: last place of departure, incident location, detention location (journey end),
+# reporting location and report detention location (where the victims were when reported).
+ex:loc_R-0000000001_1 a hds:LocationAssertion ;
+    hds:locationType hds:lastPlaceOfDeparture ; hds:associatedEventOrStage ex:journey_R-0000000001 ;
+    hds:locationPrecision "Settlement" ; hds:locationStatus "Confirmed" ;
+    schema1:addressCountry "Eritrea" ; schema1:addressLocality "Asmara" .
+ex:loc_R-0000000001_2 a hds:LocationAssertion ;
+    hds:locationType hds:incidentLocation ; hds:associatedEventOrStage ex:journey_R-0000000001 ;
+    hds:locationPrecision "District" ; hds:locationStatus "Approximate" ;
+    schema1:addressCountry "Libya" ; schema1:addressLocality "Tripoli" .
+ex:loc_R-0000000001_3 a hds:LocationAssertion ;
+    hds:locationType hds:reportingLocation ;
+    hds:locationPrecision "Settlement" ; hds:locationStatus "Confirmed" ;
+    schema1:addressCountry "Sudan" ; schema1:addressLocality "Kassala" .
+ex:loc_R-0000000001_4 a hds:LocationAssertion ;
+    hds:locationType hds:reportDetentionLocation ; dcterms:description "outskirts" ;
+    hds:locationPrecision "Exact site" ; hds:locationStatus "Confirmed" ;
+    hds:shelterType "Warehouse" ; hds:shelterDescription "no windows" ;
+    hds:sensitivity hds:SensitiveDataInstance ;
+    schema1:addressCountry "Sudan" ; schema1:addressLocality "Kassala" ; schema1:addressRegion "Kassala" ;
+    schema1:latitude "15.451"^^xsd:float ; schema1:longitude "36.4"^^xsd:float .
+
+ex:loc_R-0000000002_1 a hds:LocationAssertion ;
+    hds:locationType hds:lastPlaceOfDeparture ; hds:associatedEventOrStage ex:journey_R-0000000002 ;
+    hds:locationPrecision "Exact site" ; hds:locationStatus "Confirmed" ;
+    schema1:addressCountry "Sudan" ; schema1:addressLocality "Khartoum" ;
+    schema1:latitude "15.5"^^xsd:float ; schema1:longitude "32.56"^^xsd:float .
+ex:loc_R-0000000002_2 a hds:LocationAssertion ;
+    hds:locationType hds:incidentLocation ; hds:associatedEventOrStage ex:journey_R-0000000002 ;
+    hds:locationPrecision "Settlement" ; hds:locationStatus "Approximate" ;
+    schema1:addressCountry "Libya" ; schema1:addressLocality "Tripoli" .
+ex:loc_R-0000000002_3 a hds:LocationAssertion ;
+    hds:locationType hds:detentionLocation ; hds:associatedEventOrStage ex:journey_R-0000000002 ;
+    hds:locationPrecision "Named facility" ; hds:locationStatus "Confirmed" ;
+    hds:shelterType "Prison" ;
+    schema1:addressCountry "Libya" ; schema1:addressLocality "Tripoli" .
+ex:loc_R-0000000002_4 a hds:LocationAssertion ;
+    hds:locationType hds:reportDetentionLocation ;
+    hds:locationPrecision "Named facility" ; hds:locationStatus "Confirmed" ;
+    hds:shelterType "Prison" ;
+    schema1:addressCountry "Libya" ; schema1:addressLocality "Tripoli" ; schema1:addressRegion "Tripoli" ;
+    schema1:latitude "32.887"^^xsd:float ; schema1:longitude "13.191"^^xsd:float .
