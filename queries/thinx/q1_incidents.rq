@@ -1,0 +1,21 @@
+PREFIX hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#>
+PREFIX schema: <http://schema.org/>
+
+SELECT ?incident ?date ?country ?city
+WHERE {
+    ?incident a hds:Incident ;
+        hds:incidentDomain hds:humanTrafficking ;
+        schema:startDate ?date ;
+        hds:hasLocation ?location .
+
+    ?location hds:locationType hds:incidentLocation .
+
+    OPTIONAL {
+        ?location schema:addressCountry ?country .
+    }
+
+    OPTIONAL {
+        ?location schema:addressLocality ?city .
+    }
+}
+ORDER BY ?date
