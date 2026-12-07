@@ -621,18 +621,6 @@ hds:coercionSexualViolence a hds:IncidentCharacteristic ;
     rdfs:label "Sexual violence"@en ;
     hds:characteristic "Sexual violence" .
 
-hds:coercionRape a hds:IncidentCharacteristic ;
-    rdfs:label "Rape"@en ;
-    hds:characteristic "Rape" .
-
-hds:coercionForcedPregnancy a hds:IncidentCharacteristic ;
-    rdfs:label "Forced pregnancy"@en ;
-    hds:characteristic "Forced pregnancy" .
-
-hds:coercionForcedLabour a hds:IncidentCharacteristic ;
-    rdfs:label "Forced labour"@en ;
-    hds:characteristic "Forced labour" .
-
 hds:coercionExtortion a hds:IncidentCharacteristic ;
     rdfs:label "Extortion"@en ;
     hds:characteristic "Extortion" .
