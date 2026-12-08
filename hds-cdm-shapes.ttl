@@ -155,8 +155,8 @@ shapes:TemporalLiteral a sh:NodeShape ;
         [ sh:datatype xsd:dateTime ]
         [ sh:datatype xsd:date ]
         # rdflib does not check the lexical form of these two types, hence the patterns
-        [ sh:datatype xsd:gYearMonth ; sh:pattern "^-?[0-9]{4,}-(0[1-9]|1[0-2])(Z|[+-](0[0-9]|1[0-4]):[0-5][0-9])?$" ]
-        [ sh:datatype xsd:gYear ; sh:pattern "^-?[0-9]{4,}(Z|[+-](0[0-9]|1[0-4]):[0-5][0-9])?$" ]
+        [ sh:datatype xsd:gYearMonth ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ]
+        [ sh:datatype xsd:gYear ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ]
     ) .
 
 # Incident-domain SHACL validation

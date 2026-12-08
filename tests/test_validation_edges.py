@@ -157,8 +157,18 @@ class ValidationEdgeTests(unittest.TestCase):
         good = (Literal('2026-11-24T10:00:00Z', datatype=XSD.dateTime),
                 Literal('2026-11-24', datatype=XSD.date),
                 Literal('2026-11', datatype=XSD.gYearMonth),
-                Literal('2026', datatype=XSD.gYear))
-        bad = (Literal('2026-11-24'), Literal('2026', datatype=XSD.string), Literal(42),
+                Literal('2026', datatype=XSD.gYear),
+                Literal('2026+14:00', datatype=XSD.gYear),
+                Literal('2026-11-14:00', datatype=XSD.gYearMonth),
+                Literal('10000', datatype=XSD.gYear),
+                Literal('10000-11', datatype=XSD.gYearMonth),
+                Literal('0001', datatype=XSD.gYear),
+                Literal('0001-11', datatype=XSD.gYearMonth))
+        bad = (Literal('2026+14:59', datatype=XSD.gYear),
+               Literal('2026-11-14:30', datatype=XSD.gYearMonth),
+               Literal('02026', datatype=XSD.gYear),
+               Literal('02026-11', datatype=XSD.gYearMonth),
+               Literal('2026-11-24'), Literal('2026', datatype=XSD.string), Literal(42),
                Literal('November 2026', datatype=XSD.gYearMonth), Literal('2026-13', datatype=XSD.gYearMonth),
                Literal('26', datatype=XSD.gYear), Literal('2026-11-31', datatype=XSD.date), E.date)
         for prop in (SCHEMA.startDate, SCHEMA.endDate):
