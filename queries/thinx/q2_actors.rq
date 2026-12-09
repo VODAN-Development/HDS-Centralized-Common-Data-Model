@@ -1,0 +1,17 @@
+PREFIX hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?incident ?actor ?type ?name ?alias ?id
+WHERE {
+    ?incident a hds:Incident ;
+        hds:involves ?actor .
+
+    ?actor a hds:Actor .
+
+    OPTIONAL { ?actor hds:actorType ?type . }
+    OPTIONAL { ?actor foaf:name ?name . }
+    OPTIONAL { ?actor hds:alias ?alias . }
+    OPTIONAL { ?actor dcterms:identifier ?id . }
+}
+ORDER BY ?incident ?actor

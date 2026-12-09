@@ -1,0 +1,115 @@
+# Synthetic example of the Thinx data model: two records, two incidents. Not real data.
+# Only shared HDS CDM terms are used; application-specific fields remain in Thinx.
+# Validate with: python validate.py examples/thinx-incident.ttl
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/thinx/> .
+@prefix hds: <https://vodan-development.github.io/HDS-Centralized-Common-Data-Model/hds-cdm.ttl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema1: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:researcher a prov:Agent .
+
+# Individual actors: reported roles, not verified findings of responsibility.
+# The repeated actor reference is intentional in this synthetic dataset.
+ex:actor_001 a hds:Actor, hds:Person, prov:Agent ;
+    foaf:name "Synthetic Actor A" ;
+    hds:alias "Example Alias A" ;
+    dcterms:identifier "THINX-TR-001" ;
+    hds:actorType "trafficker" ;
+    hds:nationality "Eritrea" ;
+    hds:sensitivity hds:ClassifiedPrivacySensitiveDataInstance .
+
+ex:actor_002 a hds:Actor, hds:Person, prov:Agent ;
+    hds:alias "Example Alias B" ;
+    hds:actorType "smuggler" ;
+    hds:sensitivity hds:SensitiveDataInstance .
+
+# Interviewees as sources of information.
+ex:person_C-001_source a hds:Person ;
+    dcterms:identifier "INT-001" ;
+    hds:basisOfKnowledge "Personal experience" ;
+    hds:sensitivity hds:SensitiveDataInstance .
+
+ex:person_C-002_source a hds:Person ;
+    dcterms:identifier "INT-002" ;
+    hds:basisOfKnowledge "Direct observation" ;
+    hds:sensitivity hds:SensitiveDataInstance .
+
+ex:source_C-001 a hds:InformationSource ;
+    hds:sourceType "Phone conversation" .
+ex:source_C-002 a hds:InformationSource ;
+    hds:sourceType "WhatsApp" .
+
+# Incident dates are distinct from reporting and record creation dates.
+ex:incident_C-001 a hds:Incident ;
+    dcterms:description "Synthetic report of detention and forced labour." ;
+    hds:incidentDomain hds:humanTrafficking ;
+    schema1:startDate "2025-03-14"^^xsd:date ;
+    hds:reportedAt "2025-04-02"^^xsd:date ;
+    hds:involves ex:actor_001 ;
+    hds:hasInformationSource ex:person_C-001_source ;
+    hds:informationSource ex:source_C-001 ;
+    hds:hasLocation ex:loc_C-001 ;
+    hds:incidentCharacteristic ex:characteristic_C-001_1, ex:characteristic_C-001_2 .
+
+ex:incident_C-002 a hds:Incident ;
+    dcterms:description "Synthetic report of beating and phone confiscation." ;
+    hds:incidentDomain hds:humanTrafficking, hds:humanRightsAbuse ;
+    schema1:startDate "2025-03-20"^^xsd:date ;
+    hds:reportedAt "2025-04-05"^^xsd:date ;
+    hds:involves ex:actor_001, ex:actor_002 ;
+    hds:hasInformationSource ex:person_C-002_source ;
+    hds:hasWitness ex:person_C-002_source ;
+    hds:informationSource ex:source_C-002 ;
+    hds:hasLocation ex:loc_C-002 ;
+    hds:incidentCharacteristic ex:characteristic_C-002_1, ex:characteristic_C-002_2 .
+
+# Shared characteristics are defined in the extended hds-cdm.ttl.
+
+# Location assertions using the existing geographical model.
+ex:loc_C-001 a hds:LocationAssertion ;
+    hds:locationType hds:incidentLocation ;
+    hds:locationPrecision "Settlement" ;
+    hds:locationStatus "Approximate" ;
+    schema1:addressCountry "Ethiopia" ;
+    schema1:addressLocality "Shire" .
+
+ex:loc_C-002 a hds:LocationAssertion ;
+    hds:locationType hds:incidentLocation ;
+    hds:locationPrecision "Settlement" ;
+    hds:locationStatus "Approximate" ;
+    schema1:addressCountry "Sudan" ;
+    schema1:addressLocality "Kassala" .
+
+# Record metadata, separate from incident content.
+ex:record_C-001 a hds:Record ;
+    dcterms:created "2025-04-03T10:00:00"^^xsd:dateTime ;
+    hds:authoredBy ex:researcher ;
+    hds:enteredBy ex:researcher ;
+    hds:describesIncident ex:incident_C-001 ;
+    hds:recordNumber 1 ;
+    hds:recordVersion 1 .
+
+ex:record_C-002 a hds:Record ;
+    dcterms:created "2025-04-06T10:00:00"^^xsd:dateTime ;
+    hds:authoredBy ex:researcher ;
+    hds:enteredBy ex:researcher ;
+    hds:describesIncident ex:incident_C-002 ;
+    hds:recordNumber 2 ;
+    hds:recordVersion 1 .
+
+# Incident characteristics
+
+ex:characteristic_C-001_1 a hds:IncidentCharacteristic ;
+    hds:characteristic "Detention" .
+
+ex:characteristic_C-001_2 a hds:IncidentCharacteristic ;
+    hds:characteristic "Sexual violence" .
+
+ex:characteristic_C-002_1 a hds:IncidentCharacteristic ;
+    hds:characteristic "Beating" .
+
+ex:characteristic_C-002_2 a hds:IncidentCharacteristic ;
+    hds:characteristic "Phone confiscation" .
