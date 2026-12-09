@@ -138,9 +138,7 @@ class ValidationEdgeTests(unittest.TestCase):
                     self.check(graph, expected, E.item if not expected else None, prop)
 
     def test_incident_and_resource_datatypes(self):
-        cases = ((H.Incident, SCHEMA.startDate, Literal('2026-11-24T10:00:00Z', datatype=XSD.dateTime), Literal('2026-11-24')),
-                 (H.Incident, SCHEMA.endDate, Literal('2026-11-24T11:00:00Z', datatype=XSD.dateTime), Literal(42)),
-                 (H.Incident, H.victimCount, Literal(3), Literal('3')),
+        cases = ((H.Incident, H.victimCount, Literal(3), Literal('3')),
                  (H.Incident, H.confidentiality, Literal('restricted'), Literal(1)),
                  (H.Incident, H.status, Literal('open'), Literal(True)),
                  (PROV.Agent, H.actorType, Literal('data owner'), E.actorType),
@@ -154,6 +152,36 @@ class ValidationEdgeTests(unittest.TestCase):
                 self.check(graph, True)
                 graph.set((E.item, prop, bad))
                 self.check(graph, False, E.item, prop)
+
+    def test_incident_dates_accept_each_known_precision(self):
+        good = (Literal('2026-11-24T10:00:00Z', datatype=XSD.dateTime),
+                Literal('2026-11-24', datatype=XSD.date),
+                Literal('2026-11', datatype=XSD.gYearMonth),
+                Literal('2026', datatype=XSD.gYear),
+                Literal('2026+14:00', datatype=XSD.gYear),
+                Literal('2026-11-14:00', datatype=XSD.gYearMonth),
+                Literal('10000', datatype=XSD.gYear),
+                Literal('10000-11', datatype=XSD.gYearMonth),
+                Literal('0001', datatype=XSD.gYear),
+                Literal('0001-11', datatype=XSD.gYearMonth))
+        bad = (Literal('2026+14:59', datatype=XSD.gYear),
+               Literal('2026-11-14:30', datatype=XSD.gYearMonth),
+               Literal('02026', datatype=XSD.gYear),
+               Literal('02026-11', datatype=XSD.gYearMonth),
+               Literal('2026-11-24'), Literal('2026', datatype=XSD.string), Literal(42),
+               Literal('November 2026', datatype=XSD.gYearMonth), Literal('2026-13', datatype=XSD.gYearMonth),
+               Literal('26', datatype=XSD.gYear), Literal('2026-11-31', datatype=XSD.date), E.date)
+        for prop in (SCHEMA.startDate, SCHEMA.endDate):
+            for value in good:
+                with self.subTest(prop=prop, value=value):
+                    graph = self.data()
+                    graph.add((E.item, prop, value))
+                    self.check(graph, True)
+            for value in bad:
+                with self.subTest(prop=prop, value=value):
+                    graph = self.data()
+                    graph.add((E.item, prop, value))
+                    self.check(graph, False, E.item, prop)
 
     def test_catalogue_version_and_iri_fields(self):
         for kind in (DCAT.Catalog, DCAT.Dataset):
